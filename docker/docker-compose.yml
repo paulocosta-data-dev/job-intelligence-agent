@@ -1,0 +1,29 @@
+services:
+
+  duckdb:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: duckdb
+    volumes:
+      - ../:/app
+      - duckdb-data:/data
+    working_dir: /app
+    env_file:
+      - ../.env
+    command: tail -f /dev/null
+
+  metabase:
+    image: metabase/metabase:latest
+    container_name: metabase
+    ports:
+      - "3000:3000"
+    volumes:
+      - metabase-data:/metabase-data
+      - duckdb-data:/data
+    depends_on:
+      - duckdb
+
+volumes:
+  metabase-data:
+  duckdb-data:

@@ -1,0 +1,14 @@
+[project]
+name = "job-intelligence"
+version = "0.1.0"
+description = "Job Intelligence Agent"
+requires-python = ">=3.11"
+
+dependencies = [
+    "duckdb",
+    "python-dotenv",
+    "pandas"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
